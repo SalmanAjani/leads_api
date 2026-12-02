@@ -2,6 +2,9 @@
 
 A backend REST API for a real estate team to capture, filter, inspect, and update inbound leads and their note history. Built with **Next.js (App Router)**, **TypeScript**, **Zod**, **libphonenumber-js**, **Supabase (PostgreSQL)**, and **Vitest**.
 
+- **Production API URL:** `https://1-eta-nine-53.vercel.app`
+- **Repository:** `https://github.com/SalmanAjani/leads_api`
+
 ---
 
 ## Local Setup & Running
@@ -47,14 +50,14 @@ A backend REST API for a real estate team to capture, filter, inspect, and updat
 
 ## API Endpoints
 
-All endpoints require the `x-api-key: <your-api-key>` header.
+All endpoints require the `x-api-key: <your-api-key>` header. Replace `https://1-eta-nine-53.vercel.app` with `http://localhost:3000` when testing locally.
 
 ### 1. Create Lead — `POST /api/leads`
 Creates a lead with server-generated `id`, `status: "new"`, `created_at`, and `updated_at`.
 
 **Request:**
 ```bash
-curl -X POST http://localhost:3000/api/leads \
+curl -X POST https://1-eta-nine-53.vercel.app/api/leads \
   -H "Content-Type: application/json" \
   -H "x-api-key: <your-api-key>" \
   -d '{
@@ -89,7 +92,7 @@ Lists leads ordered by `created_at DESC, id DESC` with optional `status`, `sourc
 
 **Request:**
 ```bash
-curl "http://localhost:3000/api/leads?status=new&source=website&limit=20" \
+curl "https://1-eta-nine-53.vercel.app/api/leads?status=new&source=website&limit=20" \
   -H "x-api-key: <your-api-key>"
 ```
 **Response (`200 OK`):**
@@ -108,7 +111,7 @@ Returns a single lead and its `notes` ordered by `created_at DESC, id DESC`.
 
 **Request:**
 ```bash
-curl http://localhost:3000/api/leads/11111111-1111-4111-8111-111111111111 \
+curl https://1-eta-nine-53.vercel.app/api/leads/11111111-1111-4111-8111-111111111111 \
   -H "x-api-key: <your-api-key>"
 ```
 **Response (`200 OK`):**
@@ -129,7 +132,7 @@ Accepts `status`, `note` (trimmed, 1–2,000 chars), or both, executed atomicall
 
 **Request:**
 ```bash
-curl -X PATCH http://localhost:3000/api/leads/11111111-1111-4111-8111-111111111111 \
+curl -X PATCH https://1-eta-nine-53.vercel.app/api/leads/11111111-1111-4111-8111-111111111111 \
   -H "Content-Type: application/json" \
   -H "x-api-key: <your-api-key>" \
   -d '{
