@@ -41,6 +41,20 @@ export function isAllowedStatusTransition(
   return ALLOWED_STATUS_TRANSITIONS[currentStatus].includes(nextStatus);
 }
 
+export function normalizeCanadianPhone(value: string): string | null {
+  const trimmed = value.trim();
+  if (!trimmed) {
+    return null;
+  }
+
+  const parsed = parsePhoneNumberFromString(trimmed, "CA");
+  if (!parsed || !parsed.isValid() || parsed.country !== "CA") {
+    return null;
+  }
+
+  return parsed.number;
+}
+
 export const createLeadSchema = z.strictObject({
   name: z.string().trim().min(1, "Name is required"),
   phone: z
@@ -48,15 +62,15 @@ export const createLeadSchema = z.strictObject({
     .trim()
     .min(1, "Phone is required")
     .transform((value, ctx) => {
-      const parsed = parsePhoneNumberFromString(value, "CA");
-      if (!parsed || !parsed.isValid() || parsed.country !== "CA") {
+      const normalized = normalizeCanadianPhone(value);
+      if (!normalized) {
         ctx.addIssue({
           code: "custom",
           message: "Phone must be a valid Canadian phone number",
         });
         return z.NEVER;
       }
-      return parsed.number;
+      return normalized;
     }),
   email: z.string().trim().email("Invalid email address").nullish(),
   source: z.enum(LEAD_SOURCES),
