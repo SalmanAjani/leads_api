@@ -217,6 +217,26 @@ How should the list endpoint behave when there are thousands of leads?
 
 ## Testing
 
+Automated tests are implemented using Vitest and pgTAP.
+
+How to Run Tests
+
+- Run application tests: npm test
+- Run database tests: npx supabase test db (requires the local Supabase environment to be running).
+- Run lint checks: npm run lint
+- Verify production build: npm run build
+
+Test Coverage
+
+- Authentication: Missing or invalid API keys are rejected.
+- Input validation: Tests for missing fields, invalid emails, phone numbers, sources, and negative budgets.
+- Lead creation: Successful creation, duplicate leads, and database errors.
+- Lead listing: Status and source filters, pagination, invalid cursors, and empty results.
+- Retrieve lead: Existing leads, missing leads, invalid IDs, and associated notes.
+- Update lead: Valid and invalid status transitions, adding notes, and invalid requests.
+- Database rules: Duplicate prevention, status transitions, transaction atomicity, and security policies.
+- Tests cover both successful requests and error scenarios, rather than only the happy path.
+
 ---
 
 ## Limitations & Future Improvements
@@ -228,6 +248,8 @@ How should the list endpoint behave when there are thousands of leads?
 ---
 
 ## AI Usage
+
+I used Gemini 4 Hydrogen for code generation, debugging, and suggestions. I also used GPT for getting feedback on the design of the API.
 
 ## Tech Stack
 
