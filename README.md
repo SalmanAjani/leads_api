@@ -3,6 +3,7 @@
 A backend REST API for a real estate team to capture, filter, inspect, and update inbound leads and their note history.
 
 - **Production API URL:** `https://1-eta-nine-53.vercel.app`
+- **Video explanation:** `https://drive.google.com/file/d/1MFZUDkbyfk_cIYGo_7-LJFZrWrL_8KQs/view?usp=sharing`
 
 ---
 
